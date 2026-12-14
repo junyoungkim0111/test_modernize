@@ -1,46 +1,45 @@
 # 완료 조건 전후 비교 보고
 
-확인만 했다. 앱 코드 · 테스트 · 기대값 · 실제 DB는 고치지 않았다. 확인한 때의 커밋은 `fd67b2b`(태그 `upgrade-1`)이다.
-「원본」 = 태그 `legacy-start`(커밋 `e6ce35a`) 코드 + 원본 `.venv`. 「지금」 = `fd67b2b` + `.venv312`.
+「원본」 = 태그 `legacy-start`(커밋 `e6ce35a`) 코드 + 원본 `.venv` + 올리기 전 실제 DB(백업 `..\backup\bakerydemodb.before-upgrade`).
+「지금」 = 이 보고를 쓴 때의 `main`(`efe66ff`, 태그 `tests-2`) + `.venv312` + 올린 실제 DB.
+이 보고서를 쓰는 사이에 실제 DB를 올렸다(`decisions.md` B-1 · B-2대로). 그 밖의 앱 코드 · 테스트는 고치지 않았다.
 
 ## 결론
 
-**아직 완료 조건에 오지 못했다.** (이 보고서의 표는 기대값 2개를 바꾸기 전 상태로 쓴 것이다. 바꾼 뒤 `.venv312`로 `manage.py test -v 2` → `Ran 42 tests … OK`, 종료 코드 0이므로 아래 「실패 2건」은 해소됐다. 남은 것은 실제 DB 올리기다.)
-판 · 화면 · 테스트 수는 원본과 같거나 맞지만, 다음이 남았다.
-
-1. 테스트 42개 중 2개가 실패한다(`k06_01`, `k09_05`). 둘 다 검색어 "bread"의 결과가 6건에서 5건으로 달라져서다. 사용자가 `notes/decisions.md` A에서 「원본의 오류로 보고 두 기대값을 새 판 값(5건)으로 바꾼다. 기대값은 사용자가 바꾼다」로 정했다. 기대값 파일은 이 보고서를 쓴 뒤 사용자 요청으로 바꿨다(`k06_01.json`, `k09_05.json`만. `git diff --stat -- tests` → 2개 파일). 바꾼 뒤 테스트 42개가 모두 통과했다.
-2. **실제 DB 복사본에 새 판으로 `migrate`를 돌렸더니 두 가지가 나왔다.** 마지막 단계에서 오류로 끝나고(`RuntimeError: 4 permission rename conflict(s) detected.`), 검색어 기록이 4건에서 0건으로 줄었다. 사용자는 `decisions.md` B-1 · B-2에서 「올리기 전에 검색어 4건을 빼 두었다가 올린 뒤 다시 넣는다」「충돌하는 옛 권한 4개를 올리기 전에 정리한다」로 정했다. 두 단계는 아직 하지 않았고, 실제 DB는 올리지 않았다.
+**완료 조건 D1 ~ D9에 모두 도달했다.** 테스트 42개 모두 통과, 실제 DB는 새 판으로 올라갔고 페이지 · 이미지 · 검색어 기록이 올리기 전과 같다.
+달라진 것은 유저가 보는 결과가 달라진 2줄(「bread」 검색)뿐이고, 사용자가 받아들이기로 정했다(`decisions.md` A). 아래 7번의 확인하지 못한 줄은 사람이 눈으로 봐야 한다.
 
 ## 1. 판
 
-| 항목 | 원본 | 지금 | 달라진 것이 유저에게 보이나 | 근거 |
+| 항목 | 원본 | 지금 | 유저에게 달라 보이나 | 근거 |
 |---|---|---|---|---|
-| Python | 3.10.22 | 3.12.16 | 아니오 | `.venv/Scripts/python.exe -c "import sys…"` → `원본 3.10.22 4.0.10 2.16.3` / `.venv312/…` → `지금 3.12.16 6.1.4 8.1.1` |
+| Python | 3.10.22 | 3.12.16 | 아니오 | `.venv/…python -c "import sys,django,wagtail…"` → `3.10.22 4.0.10 2.16.3` / `.venv312/…` → `3.12.16 6.1.4 8.1.1` |
 | Django | 4.0.10 | 6.1.4 | 아니오 | 같은 출력 |
 | Wagtail | 2.16.3 | 8.1.1 | 아니오 | 같은 출력 |
 | 요구 파일 | `Django>=4.0,<4.1`, `wagtail>=2.16,<2.17`, `wagtailfontawesome`, `django-debug-toolbar>=3.2,<4` | `Django>=6.0,<6.2`, `wagtail>=8.1,<8.2`, `wagtail-modeladmin>=2.5,<3`, `django-debug-toolbar>=6,<10`, `setuptools<81` | 아니오 | `cat requirements/base.txt` |
-| `manage.py check` | (이전 값 없음) | 오류 없음, 경고 1건: `wagtailadmin.W003 WAGTAILADMIN_BASE_URL not defined` | 아니오(관리자 알림 주소) | `.venv312/Scripts/python.exe manage.py check` → `System check identified 1 issue (0 silenced).` |
-| `makemigrations --check --dry-run` | — | `No changes detected` | 아니오 | 같은 방식 실행 |
-| 원본 `.venv` · `legacy-start` | — | 그대로 | — | `.venv` Django 4.0.10 확인, `git rev-parse "legacy-start^{commit}"` → `e6ce35a…` |
-| 알림 | | `.venv312`에는 `wagtailfontawesome 1.2.1`이 아직 설치돼 있다(`pip list`). 설정 · 요구 파일에서는 뺐다 | 아니오 | `pip list`, `requirements/base.txt` |
+| `manage.py check` | — | 경고 1건: `wagtailadmin.W003 WAGTAILADMIN_BASE_URL not defined` | 아니오 | `manage.py check` → `System check identified 1 issue (0 silenced).` |
+| `makemigrations --check --dry-run` | — | `No changes detected` | 아니오 | 실행 출력 |
+| 실제 DB 마이그레이션 | 185개 적용 | 247개 적용, 다시 돌리면 `No migrations to apply.` | 아니오 | `select count(*) from django_migrations`, `manage.py migrate` |
+| 원본 `.venv` · `legacy-start` | — | 그대로 | — | `.venv` Django 4.0.10, `git rev-parse "legacy-start^{commit}"` → `e6ce35a` |
+| 참고 | | `.venv312`에는 `wagtailfontawesome 1.2.1`이 아직 설치돼 있다(설정 · 요구 파일에서는 뺐다) | 아니오 | `pip list` |
 
 ## 2. 기능 중심 테스트
 
 | 항목 | 원본 | 지금 | 근거 |
 |---|---|---|---|
-| 실행 결과 | `Ran 42 tests … OK` | `Ran 42 tests … FAILED (failures=2)` | 원본: `legacy-start` 코드에 지금의 `tests/`를 놓고 `.venv`로 `manage.py test -v 2` / 지금: `.venv312/Scripts/python.exe manage.py test -v 2` |
-| 실패한 것 | 없음 | `test_k06_01_search_finds_posts_breads_locations`, `test_k09_05_api_hides_private_pages` | 위 출력의 `… FAIL` 두 줄 |
-| 건너뜀 | 0 | 0 | `grep -n "skip\|expectedFailure\|@unittest" tests/*.py` → 결과 없음, 출력에 `skipped` 없음 |
-| 테스트 개수 | 42 | 42 (고정할 때와 같다) | `grep -c "    def test_k" tests/test_keep.py` → 42, `git diff --stat tests-1 HEAD -- tests` → 비어 있음 |
-| 기대값 파일 | 42 | 42, 바뀐 것 없음 | `ls tests/expected | wc -l` → 42, `git diff --stat HEAD -- tests` 비어 있음 |
-| 테스트당 확인 | 한 줄에 `expect` 하나 | 같다 | `tests/test_keep.py` 구조(테스트 이름 = 기대값 파일 이름) |
-| 버그를 넣었을 때 잡히는지 | 42개 모두 잡힘 | 이번에 다시 하지 않았다 | 이전 실행 결과, 이번 보고에서 새로 확인한 것 아님 |
+| 실행 결과 | `Ran 42 tests … OK` | `Ran 42 tests … OK`, 종료 코드 0 | 원본: `legacy-start` 코드 + 지금의 `tests/`를 `.venv`로 `manage.py test -v 2` / 지금: `.venv312/Scripts/python.exe manage.py test -v 2` |
+| 건너뜀 | 0 | 0 | `grep -n "skip\|expectedFailure\|@unittest" tests/*.py` → 없음, 출력에 `skipped` 없음 |
+| 개수 | 42 | 42 (고정할 때 `tests-1`과 같다) | `grep -c "    def test_k" tests/test_keep.py` → 42, `git diff --stat tests-1 HEAD -- tests/test_keep.py` → 비어 있음 |
+| 기대값 파일 | 42 | 42. 40개는 원본 그대로, **2개(`k06_01`, `k09_05`)는 새 판 값으로 바꿈** | `ls tests/expected | wc -l` → 42, `git diff --stat tests-1 HEAD -- tests` → 2개 파일 (1줄 추가 · 6줄 삭제) |
+| 바꾼 내용 | | 「bread」 검색에서 Bagel 한 줄이 빠짐(검색 화면 8줄 → 7줄), API `search` 건수 6 → 5 | 원본 기대값과 새 판 출력을 항목별로 비교 |
+| 테스트가 실제 DB를 건드리나 | 아니오 | 아니오 | 테스트 DB는 메모리(`file:memorydb_default?mode=memory&cache=shared`) |
+| 버그를 넣었을 때 잡히는지 | 42개 모두 잡힘 | 이번에 다시 하지 않았다 | 이전 실행 결과 |
 
-실패 원인: 원본은 "bread"를 검색하면 제목에 "bread"가 없는 Bagel을 같이 보여 주었다. 원본 검색이 색인 번호만으로 페이지를 걸렀기 때문이다. 이미지 39번 "Rye Bread"가 빵 페이지 39번(Bagel)과 번호가 같았다(`entries object_id=39: [('wagtailimages | image', 'Rye Bread'), ('breads | bread page', 'Bagel')]`, 원본 `.venv`의 `sqlite.py:471,476`). 새 판은 보여 주지 않는다. 이 둘 외의 검색어(bagel, yeast, reykjavik, iceland, BAGEL)는 원본과 같다.
+실패 원인과 결정: 원본은 「bread」 검색에 제목에 「bread」가 없는 Bagel을 같이 보여 주었다. 원본 검색이 색인 번호만으로 페이지를 걸러서 이미지 39번(「Rye Bread」)과 빵 페이지 39번(Bagel)이 겹쳤기 때문이다(`entries object_id=39: [('wagtailimages | image', 'Rye Bread'), ('breads | bread page', 'Bagel')]`, 원본 `.venv`의 `sqlite.py:471,476`). 새 판은 보여 주지 않는다. 사용자가 새 판 값을 받아들이기로 했다(`decisions.md` A).
 
 ## 3. 화면 — `notes/keep.md` 줄마다
 
-「같음」 = 그 줄의 테스트가 지금 통과한다(원본 기대값과 같다). 테스트가 보는 것은 글 · 순서 · 링크다. 색 · 배치 · 이미지 모양은 보지 않는다.
+「같음」 = 그 줄의 테스트가 원본 기대값과 같다. 테스트가 보는 것은 글 · 순서 · 링크다. 색 · 배치 · 이미지 모양은 보지 않는다.
 
 | # | keep.md 줄 | 테스트 | 원본 | 지금 | 유저에게 달라 보이나 |
 |---|---|---|---|---|---|
@@ -70,7 +69,7 @@
 | 5-2 | 매장 상세 주소 · 지도 · 본문 | k05_02 | 통과 | 통과 | 같음 (지도는 좌표와 스크립트 주소까지만 봄) |
 | 5-3 | 영업시간 · Closed | k05_03 | 통과 | 통과 | 같음 |
 | 5-4 | 영업 상태 문구 | k05_04 | 통과 | 통과 | 같음 (시각을 고정하고 9개 경우를 봄) |
-| 6-1 | 검색하면 글 · 빵 · 매장 | k06_01 | 통과 | **실패** | **달라짐: "bread" 검색 결과가 6건에서 5건으로, Bagel이 빠진다.** 원본의 번호 겹침 오류 때문이라고 본다 |
+| 6-1 | 검색하면 글 · 빵 · 매장 | k06_01 | 통과 | 통과(기대값을 새 판 값으로 바꾼 뒤) | **달라짐: 「bread」 검색 결과에서 Bagel이 빠진다.** 원본의 번호 겹침 오류가 고쳐진 것. 받아들이기로 정함 |
 | 6-2 | 검색어 없으면 비어 있음 | k06_02 | 통과 | 통과 | 같음 |
 | 6-3 | 10개씩 · 페이지 이동 | k06_03 | 통과 | 통과 | 같음 (원본의 「쪽 이동 링크 없음」도 같게 유지) |
 | 7-1 | 문의 입력 항목 | k07_01 | 통과 | 통과 | 같음 |
@@ -81,91 +80,85 @@
 | 9-1 | API 페이지 목록 | k09_01 | 통과 | 통과 | 같음 |
 | 9-2 | API 페이지 상세 | k09_02 | 통과 | 통과 | 같음 |
 | 9-3 | API 이미지 · 문서 | k09_03 | 통과 | 통과 | 같음 |
-| 9-4 | 필터 · 정렬 · 검색 · 페이징 | k09_04 | 통과 | 통과 | 같음 (정렬 동점 순서는 코드를 고쳐서 맞춤: `api.py`) |
-| 9-5 | 비공개 페이지는 API에 안 나옴 | k09_05 | 통과 | **실패** | **달라짐: API `?search=bread` 건수 6 → 5** (공개 · 비공개 구분은 같음) |
+| 9-4 | 필터 · 정렬 · 검색 · 페이징 | k09_04 | 통과 | 통과 | 같음 (정렬 동점 순서는 `api.py`를 고쳐서 맞춤) |
+| 9-5 | 비공개 페이지는 API에 안 나옴 | k09_05 | 통과 | 통과(기대값을 새 판 값으로 바꾼 뒤) | **달라짐: API `?search=bread` 건수 6 → 5**. 공개 · 비공개 구분은 같음. 받아들이기로 정함 |
 | 10-1 | DB 페이지 | k10_01 | 통과 | 통과 | 같음 (예제 데이터 기준) |
 | 10-2 | DB 이미지 | k10_02 | 통과 | 통과 | 같음 (예제 데이터 기준) |
 | 10-3 | 모든 페이지가 열림 | k10_03 | 통과 | 통과 | 같음 (예제 데이터 기준) |
 
-합계: 같음 40 · 달라짐 2 · 확인하지 못한 동작 1(1-5, 테스트는 통과하지만 JS 동작은 못 봄).
+합계: 같음 40 · 달라짐 2(받아들이기로 정함) · 확인하지 못한 동작 1(1-5).
 
 ## 4. 데이터
 
-예제 데이터로 돌린 테스트(10-1 ~ 10-3)는 위 표대로 통과한다. 실제 DB가 어떻게 되는지는 **복사본**으로 따로 확인했다(`bakerydemodb`를 `copy.sqlite3`로 복사해 `.venv312`로 `migrate`; 실제 DB 지문은 전후 `d25d4aee…` 그대로).
+올리기 전(백업 `..\backup\bakerydemodb.before-upgrade`, sha256 `d25d4aee4f240cec…`)과 올린 뒤(실제 `bakerydemodb`, sha256 `3b7c1651afc1c1cf…`)를 같은 쿼리로 읽어 비교했다(`verify_db.py`).
 
-| 항목 | 올리기 전(원본 DB) | 올린 뒤(복사본) | 달라 보이나 | 근거 |
+| 항목 | 올리기 전 | 올린 뒤 | 유저에게 달라 보이나 | 근거 |
 |---|---|---|---|---|
-| 페이지 수 · 공개 수 | 31 · 31 | 31 · 31 | 같음 | `select count(*), sum(live) from wagtailcore_page` |
-| 페이지 트리(경로 · 슬러그 · 공개 · 제목) | — | 행이 모두 같음 | 같음 | 두 DB에서 같은 쿼리를 비교 → `pages 31 31 같음` |
-| 이미지 수 · 내용 | 37 | 37, 행이 모두 같음 | 같음 | `images 37 37 같음`, `renditions 38 38` |
-| 태그 · 문의 제출 · 사이트 · 사용자 | 13 · 1 · 1 · 1 | 13 · 1 · 1 · 1, 내용 같음 | 같음 | 같은 비교 |
-| 본문(StreamField) | JSON 글 | 같은 글 | 같음 | `base_homepage.body` 앞부분이 같음 |
-| 새 판에서 페이지 열림 | — | 30개 모두 200 | 같음 | 복사본 DB로 테스트 클라이언트 요청 → `열림 아닌 것 []` (홈 페이지 제외한 깊이 2 이상 30개) |
-| API | — | `/api/v2/pages/?limit=20` 200, `total_count 30` | 같음 | 같은 실행 |
-| **검색어 기록** | **4건, 일별 조회 4건**(chocolate · london · circus · bread) | **0건, 0건** | **유저 화면에는 안 보이나 데이터는 줄었다** | `select count(*) from wagtailsearch_query` = 4 / `wagtailsearchpromotions_query` = 0 |
-| **`migrate` 끝맺음** | — | **오류로 끝난다**: `Failed to rename permission 145 from 'add_pagerevision' to 'add_revision'…`(145~148) → `RuntimeError: 4 permission rename conflict(s) detected.` 마이그레이션 자체는 모두 `OK`이고 다시 돌리면 `No migrations to apply.` | 아니오(관리자 권한 이름) | `manage.py migrate` 출력 |
+| 페이지 수 · 공개 수 | 31 · 31 | 31 · 31 | 같음 | `wagtailcore_page`, 행(경로 · 슬러그 · 공개 · 제목)이 모두 같음 |
+| 이미지 · 렌디션 | 37 · 38 | 37 · 38 | 같음 | 이미지 행(제목 · 파일 · 컬렉션 · 크기)이 모두 같음 |
+| 태그 · 블로그 태그 연결 | 13 · 12 | 13 · 12 | 같음 | 같은 비교 |
+| 문의 제출 · 사이트 · 사용자 | 1 · 1 · 1 | 1 · 1 · 1 | 같음 | 내용까지 같음 |
+| 재료 연결 · 영업시간 | 5 · 42 | 5 · 42 | 같음 | 같은 비교 |
+| 본문(StreamField) | JSON 글 | 같은 글 | 같음 | `base_homepage.body` 전체가 같음 |
+| 검색어 기록 | 4건(chocolate · london · circus · bread), 일별 조회 4건 | 4건, 4건 — 번호 · 날짜 · 횟수까지 같음 | 같음 | `wagtailsearch_query` → `wagtailsearchpromotions_query`, 빼 두었다가 다시 넣음 |
+| 옛 권한 | `…_pagerevision` 4개(id 145 ~ 148) | 정리됨 | 아니오 | 그룹 · 사용자에 붙은 것 0개였음. `select codename … like '%pagerevision%'` → 비어 있음 |
+| 검색 색인 | 72개 | 72개, 다시 만듦 | 같음 | `select count(*) from wagtailsearch_indexentry` → 72 |
+| 새 판에서 페이지 열림 | — | 30개 모두 200 | 같음 | 실제 DB로 테스트 클라이언트 요청 (깊이 2 이상 30개) |
+| API | — | `?limit=20`과 `?limit=20&offset=20` 응답이 `k09_01` 기대값과 같음 | 같음 | 실제 DB로 요청해 `tests/expected/k09_01.json`과 비교 |
 
-「페이지 31」에는 깊이 1(Root)이 들어 있다. 열림 확인은 Root를 뺀 30개다.
-검색어 기록이 사라진 이유는 확인하지 못했다(「추측」: `wagtailsearchpromotions.0004_copy_queries`가 옛 테이블에서 복사한다고 보이는데 복사본에는 0건).
-`notes/gap.md`에는 검색어 기록이 지워진다는 줄이 없다(`grep -n "검색어\|Query\|querydailyhits\|지워" notes/gap.md` → 4번 줄은 `Query` 모델이 옮겨졌다는 것뿐, 지워진다는 말은 없음). `notes/problems.md` 문제 6의 완료 상태는 「검색어 기록(4개)이 이어서 쌓인다」이므로, 이 기준에는 못 미친다.
-
-**권한 충돌의 모습**(원본 DB는 읽기 전용으로 열어 본 것, 복사본은 `migrate` 뒤):
-
-| | 권한 id 145~148 | 새 `revision` 권한 |
-|---|---|---|
-| 원본 DB | `add/change/delete/view_pagerevision`, 종류 `wagtailcore.pagerevision` | 없음 |
-| 복사본(`migrate` 뒤) | 이름은 그대로 `…_pagerevision`인데 종류가 `wagtailcore.revision`으로 바뀜 | id 261~264 `add/change/delete/view_revision`가 새로 생김 |
-
-같은 종류에 이름이 둘이 되어 Django가 이름을 바꾸지 못한다. 옛 145~148을 그룹에 붙인 곳은 없다(`select count(*) from auth_group_permissions where permission_id in (… codename like '%revision%')` → 0, 원본 · 복사본 모두). 사용자 권한(`auth_user_user_permissions`)은 확인하지 않았다.
+올린 순서(`decisions.md`대로): ① 백업(`..\backup\`, 저장소 밖, 지문 확인) ② 복사본으로 리허설(전부 통과) ③ 검색어 빼 둠(`..\backup\search_queries.json`) ④ 옛 권한 정리 ⑤ `migrate`(오류 없이 끝남) ⑥ `update_index` ⑦ 검색어 다시 넣음 ⑧ 전후 비교.
+리허설을 하기 전 `migrate`는 `RuntimeError: 4 permission rename conflict(s) detected.`로 끝났는데, 옛 권한을 먼저 정리하자 오류 없이 끝났다.
 
 ## 5. 커밋
 
 | 항목 | 결과 | 근거 |
 |---|---|---|
-| 지금 브랜치 위치 | `main` = `fd67b2b`(`upgrade-1`) | `git log --oneline --decorate` |
-| 원격 | `origin/main` = `a36347a`. 지금 커밋 1개 뒤처져 있다. 태그 4개(`contract-1`, `tests-1`, `notes-1`, `upgrade-1`)는 원격에 없다 | `git rev-parse origin/main HEAD` |
-| 작업 폴더 | 커밋하지 않은 것: `notes/decisions.md`(새 파일) 하나 | `git status --short` |
-| 커밋에 낀 것 | 설정 · 코드 · 마이그레이션 · 글꼴 정적 파일. `.venv312` · DB · 복사본은 안 들어감 | `git status` 깨끗, `.gitignore` 규칙 |
+| 지금 | `main` = `efe66ff`(태그 `tests-2`) + 이 보고서 | `git log --oneline --decorate` |
+| 태그 | `legacy-start`(원본), `contract-1`, `tests-1`, `notes-1`, `upgrade-1`, `tests-2` | `git for-each-ref refs/tags` |
+| 커밋에 낄 것만 낌 | `.venv312` · `bakerydemodb` · `..\backup\`는 안 들어감 | `git status --short --untracked-files=all` → 이 보고서만 |
+| DB 백업 · 검색어 | 저장소 밖 `..\backup\`(DB 지문 `d25d4aee…`) | `sha256sum` |
 | 원본 태그 | `legacy-start`는 그대로 `e6ce35a` | `git rev-parse "legacy-start^{commit}"` |
-| 원본 대비 변경 | 90개 파일(`+9910 −109`). 대부분 테스트 · 기대값 · 문서 · 글꼴 | `git diff --stat legacy-start HEAD` |
-| 줄바꿈 | 새 마이그레이션 2개는 CRLF → LF로 바뀜(내용은 같음) | 커밋 때 git 경고 |
 
 ## 6. 달라진 줄 한눈에
 
 | 줄 | 달라진 것 | 유저가 보는 결과가 달라지나 | 상태 |
 |---|---|---|---|
-| 6-1 검색 | "bread" 검색에서 Bagel이 빠진다(6 → 5건) | **예** | 사용자가 「새 판 값으로 받아들임」으로 정함(`decisions.md` A). 기대값 파일은 아직 안 바뀜 → 테스트는 계속 실패 |
-| 9-5 API 검색 | `?search=bread` 건수 6 → 5 | **예**(API 쓰는 쪽) | 같음(`decisions.md` A 범위) |
-| DB 검색어 기록 | 복사본에서 4건 → 0건 | 아니오(화면에 안 나옴) | 사용자가 정함(`decisions.md` B-1): 올리기 전에 빼 두었다가 올린 뒤 다시 넣는다. 아직 안 함 |
-| `migrate` 끝 | 권한 이름 충돌 오류로 끝남 | 아니오 | 사용자가 정함(`decisions.md` B-2): 올리기 전에 옛 권한 4개를 정리한다. 아직 안 함 |
-| 아이콘(푸터) | `wagtailfontawesome` 패키지 대신 같은 CSS · 글꼴을 저장소에서 서빙 | 아니오라고 본다(「추측」, 눈으로 보지 못함) | 아래 7번 |
+| 6-1 검색 | 「bread」 검색에서 Bagel이 빠진다(6 → 5건) | **예** | 받아들이기로 정함(`decisions.md` A), 기대값 바꿈 |
+| 9-5 API 검색 | `?search=bread` 건수 6 → 5 | **예**(API 쓰는 쪽) | 같음 |
+| 푸터 아이콘 | `wagtailfontawesome` 패키지 대신 같은 CSS · 글꼴을 저장소에서 서빙 | 아니오라고 본다(「추측」, 눈으로 보지 못함) | 아래 7번 |
+| 정렬 동점 | API에서 같은 시각인 페이지는 번호순으로 고정 | 아니오(원본과 같게 맞춤) | `api.py` |
 | 관리자 메뉴 아이콘 | 확인하지 못함 | 편집자 화면이라 keep.md 밖 | 아래 7번 |
 
 ## 7. 확인하지 못한 줄과 직접 볼 방법
 
-서버 실행은 `.\.venv312\Scripts\python.exe manage.py runserver 8040`이다. 단, 실제 DB를 올리지 않았으니 이대로 띄우면 옛 DB와 새 판이 어긋난다. 눈으로 볼 때는 DB 복사본을 쓰는 것이 안전하다(복사본 설정 파일은 이번 확인에서 쓴 임시 폴더에 있다. 필요하면 만들어 드린다).
+서버: `.\.venv312\Scripts\python.exe manage.py runserver 8040`. 실제 DB가 올라간 상태라 그대로 띄워도 된다. 단, 검색 화면과 문의 보내기는 DB에 기록을 남긴다(`bakerydemo/search/views.py:41`).
 
 | 확인하지 못한 것 | 직접 볼 방법 |
 |---|---|
 | 1-5 ☰ 단추가 열리고 닫히는지 | 브라우저 창을 좁혀(폭 약 700px 이하) 홈에서 ☰를 눌러 메뉴가 열리고 다시 누르면 닫히는지 본다 |
-| 홈 · 블로그 · 매장 이미지가 원본과 같게 보이는지 | 원본 서버(8000번대)와 새 서버를 나란히 띄워 홈 · 블로그 글 · 매장 상세를 눈으로 비교한다. 테스트는 이미지 개수만 본다 |
-| 푸터의 아이콘(GitHub · Twitter · 링크) | 아무 화면 맨 아래에서 세 아이콘이 네모(깨진 글자)가 아니라 그림으로 보이는지 본다 |
-| 지도 | 매장 상세에서 지도 영역이 나오는지 본다. 지도 열쇠(`GOOGLE_MAP_API_KEY`)가 없으면 원본도 같이 안 나올 수 있다 |
+| 이미지 · 색 · 배치가 원본과 같은지 | 원본 판 서버와 새 서버를 나란히 띄워 홈 · 블로그 글 · 매장 상세를 눈으로 비교한다. 테스트는 이미지 개수만 본다 |
+| 푸터 아이콘(GitHub · Twitter · 링크) | 아무 화면 맨 아래에서 세 아이콘이 네모(깨진 글자)가 아니라 그림으로 보이는지 본다 |
+| 지도 | 매장 상세에서 지도 영역이 나오는지 본다. 지도 열쇠(`GOOGLE_MAP_API_KEY`)가 없으면 원본도 안 나올 수 있다 |
 | 관리자 화면 | `/admin/`에서 로그인해 왼쪽 메뉴의 빵 · 매장 · 사람 관련 항목과 아이콘이 나오는지 본다 |
-| 운영 설정 · 운영 패키지 | `requirements/production.txt`는 올리지 않았다. 운영 서버가 있으면 그쪽에서 따로 확인해야 한다 |
-| 검색어 기록 4건이 사라지는 이유 | 복사본으로 `migrate` 전후에 `select * from wagtailsearchpromotions_query`를 비교한다 |
-| `migrate` 오류 | 복사본에서 `manage.py migrate`를 돌려 마지막 줄을 본다. 오류가 나도 마이그레이션 자체는 적용된다 |
+| 운영 설정 · 운영 패키지 | `requirements/production.txt`는 올리지 않았고 `settings/production.py`는 운영에서 돌려 보지 못했다. 운영 서버가 있으면 그쪽에서 따로 확인해야 한다 |
+| 문의 보내기를 실제 DB로 | `/contact-us/`에서 보내 보면 감사 화면이 뜨는지 본다(테스트는 테스트 DB에서만 확인) |
 
-## 8. 남은 일과 사용자가 정할 것
+## 8. 완료 기준(`harness/CONTRACT.md`) 대조
 
-정해진 것(`decisions.md`)에서 남은 일은 아래 순서다. 아직 아무것도 하지 않았다.
+| 기준 | 결과 | 근거 |
+|---|---|---|
+| D1 판 | 충족 | 3.12.16 · 6.1.4 · 8.1.1 |
+| D2 `check` | 충족(경고 1건) | `WAGTAILADMIN_BASE_URL` 미설정 경고만 남음. 값은 아직 정하지 않았다 |
+| D3 `makemigrations --check` | 충족 | `No changes detected` |
+| D4 테스트가 있고 통과 | 충족 | `Ran 42 tests … OK` |
+| D5 기능이 그대로 | 충족(받아들인 예외 2, 눈으로 볼 것 1) | 42줄 모두 통과 |
+| D6 데이터가 그대로 | 충족 | 위 4번. 페이지 31 · 이미지 37 · 검색어 4 그대로 |
+| D7 API 응답이 그대로 | 충족(받아들인 예외 1) | `k09_*` 통과, 실제 DB 응답이 기대값과 같음 |
+| D8 원본이 그대로 | 충족 | `.venv` 그대로. **실제 DB는 이번에 의도해서 올렸다**(옛 지문 `d25d4aee…`는 백업에 보관) |
+| D9 커밋에 낄 것만 | 충족 | 위 5번 |
 
-1. 기대값 `k06_01` · `k09_05`를 새 판 값(5건)으로 바꾼다 — **사용자가 한다.** 바꾼 뒤 테스트를 다시 돌려 42개가 통과하는지 확인하고 이 보고를 고친다.
-2. 실제 DB를 올리기 전: 검색어 기록 4건과 일별 조회 4건을 빼 둔다(B-1). 옛 권한 145~148을 정리한다(B-2).
-3. 실제 DB를 올린다(`migrate`, 검색 색인 다시 만들기). 올리기 전에 순서를 먼저 보여 드리고 확인을 받는다.
-4. 빼 둔 검색어 기록을 새 테이블에 다시 넣고, 전후 페이지 · 이미지 수를 비교한다.
+## 9. 남은 결정
 
-아직 정하지 않은 것:
-- 위 2번의 옛 권한 정리를 정확히 어떤 명령으로 할지(삭제 · 이름 바꾸기). 원본 DB를 바꾸는 일이라 확인을 받고 한다.
-- `WAGTAILADMIN_BASE_URL`(경고 1건)의 값, 관리자 메뉴 아이콘, 운영 패키지(`decisions.md` C).
-- 커밋: `notes/decisions.md`와 이 보고서를 커밋할지, `upgrade-1`과 태그 4개를 원격에 올릴지.
+- `WAGTAILADMIN_BASE_URL`의 값, 관리자 메뉴 아이콘, 운영 패키지 · 설정(`decisions.md` C)은 아직 정하지 않았다.
+- 백업 `..\backup\`는 저장소 밖이다. 언제 지울지는 사용자가 정한다.
+- 태그 6개 중 원격에 있는 것은 아직 없다(푸시하면 `main`만 올라간다).
