@@ -46,7 +46,6 @@
   "lines": [
    "Search results",
    "You searched for “bread”",
-   "Bread Bagel",
    "Bread Black bread",
    "Blog post: Bread and Circuses",
    "Blog post: The Great Icelandic Baking Show",
@@ -54,10 +53,6 @@
    "Blog post: The Greatest Thing Since Sliced Bread"
   ],
   "links": [
-   [
-    "Bagel",
-    "/breads/bagel/"
-   ],
    [
     "Black bread",
     "/breads/black-bread/"
