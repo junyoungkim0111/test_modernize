@@ -1,0 +1,95 @@
+{
+ "headings": [
+  "Breads",
+  "Locations",
+  "Blog"
+ ],
+ "sections": [
+  {
+   "title": "Breads",
+   "count": 4,
+   "items": [
+    [
+     "Anadama",
+     "/breads/anadama-bread/"
+    ],
+    [
+     "Anpan",
+     "/breads/anpan/"
+    ],
+    [
+     "Appam",
+     "/breads/appam-hoppers/"
+    ],
+    [
+     "Arepa",
+     "/breads/arepa/"
+    ]
+   ]
+  },
+  {
+   "title": "Locations",
+   "count": 3,
+   "items": [
+    [
+     "Hof",
+     "/locations/new-york/"
+    ],
+    [
+     "Reykjavik",
+     "/locations/reykjavik/"
+    ],
+    [
+     "Vik",
+     "/locations/london/"
+    ]
+   ]
+  },
+  {
+   "title": "Blog",
+   "count": 6,
+   "items": [
+    [
+     "Tracking Wild Yeast",
+     "/blog/wild-yeast/"
+    ],
+    [
+     "Bread and Circuses",
+     "/blog/bread-circuses/"
+    ],
+    [
+     "The Great Icelandic Baking Show",
+     "/blog/icelandic-baking/"
+    ],
+    [
+     "The Joy of (Baking) Soda",
+     "/blog/joy-baking-soda/"
+    ],
+    [
+     "The Greatest Thing Since Sliced Bread",
+     "/blog/sliced-bread/"
+    ],
+    [
+     "Desserts with Benefits",
+     "/blog/desserts-benefits/"
+    ]
+   ]
+  }
+ ],
+ "after_section_2": [
+  "Locations",
+  "Hof",
+  "Pie gingerbread cake caramels chocolate cake tiramisu wafer. Gummi bears chupa chups chocolate. Topping chupa …",
+  "Reykjavik",
+  "Ice cream pie tiramisu carrot cake pie macaroon brownie wafer. Cupcake cookie cotton candy jelly-o …",
+  "Vik",
+  "Chocolate bar tiramisu toffee. Topping pie powder candy canes jujubes liquorice. Apple pie muffin marshmallow …",
+  "Blog",
+  "Tracking Wild Yeast",
+  "Bread and Circuses",
+  "The Great Icelandic Baking Show",
+  "The Joy of (Baking) Soda",
+  "The Greatest Thing Since Sliced Bread",
+  "Desserts with Benefits"
+ ]
+}

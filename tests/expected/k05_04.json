@@ -1,0 +1,182 @@
+{
+ "수 10:00": {
+  "Akranes": [
+   "This location is currently open"
+  ],
+  "Hof": [
+   "This location is currently open"
+  ],
+  "Höfn": [
+   "This location is currently open"
+  ],
+  "Reykjavik": [
+   "This location is currently open"
+  ],
+  "Selfoss": [
+   "This location is currently open"
+  ],
+  "Vik": [
+   "This location is currently open"
+  ]
+ },
+ "수 05:00": {
+  "Akranes": [
+   "Sorry, this location is currently closed"
+  ],
+  "Hof": [
+   "Sorry, this location is currently closed"
+  ],
+  "Höfn": [
+   "Sorry, this location is currently closed"
+  ],
+  "Reykjavik": [
+   "Sorry, this location is currently closed"
+  ],
+  "Selfoss": [
+   "Sorry, this location is currently closed"
+  ],
+  "Vik": [
+   "Sorry, this location is currently closed"
+  ]
+ },
+ "수 23:00": {
+  "Akranes": [
+   "Sorry, this location is currently closed"
+  ],
+  "Hof": [
+   "Sorry, this location is currently closed"
+  ],
+  "Höfn": [
+   "Sorry, this location is currently closed"
+  ],
+  "Reykjavik": [
+   "Sorry, this location is currently closed"
+  ],
+  "Selfoss": [
+   "Sorry, this location is currently closed"
+  ],
+  "Vik": [
+   "Sorry, this location is currently closed"
+  ]
+ },
+ "일 10:00": {
+  "Akranes": [
+   "Sorry, this location is currently closed"
+  ],
+  "Hof": [
+   "Sorry, this location is currently closed"
+  ],
+  "Höfn": [
+   "Sorry, this location is currently closed"
+  ],
+  "Reykjavik": [
+   "Sorry, this location is currently closed"
+  ],
+  "Selfoss": [
+   "Sorry, this location is currently closed"
+  ],
+  "Vik": [
+   "This location is currently open"
+  ]
+ },
+ "일 12:00:00 (Vik 닫는 시각 정각)": {
+  "Akranes": [
+   "Sorry, this location is currently closed"
+  ],
+  "Hof": [
+   "Sorry, this location is currently closed"
+  ],
+  "Höfn": [
+   "Sorry, this location is currently closed"
+  ],
+  "Reykjavik": [
+   "Sorry, this location is currently closed"
+  ],
+  "Selfoss": [
+   "Sorry, this location is currently closed"
+  ],
+  "Vik": [
+   "This location is currently open"
+  ]
+ },
+ "일 12:00:01": {
+  "Akranes": [
+   "Sorry, this location is currently closed"
+  ],
+  "Hof": [
+   "Sorry, this location is currently closed"
+  ],
+  "Höfn": [
+   "Sorry, this location is currently closed"
+  ],
+  "Reykjavik": [
+   "Sorry, this location is currently closed"
+  ],
+  "Selfoss": [
+   "Sorry, this location is currently closed"
+  ],
+  "Vik": [
+   "Sorry, this location is currently closed"
+  ]
+ },
+ "수 08:00:00 (Vik 여는 시각 정각)": {
+  "Akranes": [
+   "This location is currently open"
+  ],
+  "Hof": [
+   "This location is currently open"
+  ],
+  "Höfn": [
+   "This location is currently open"
+  ],
+  "Reykjavik": [
+   "This location is currently open"
+  ],
+  "Selfoss": [
+   "Sorry, this location is currently closed"
+  ],
+  "Vik": [
+   "This location is currently open"
+  ]
+ },
+ "수 07:59:59": {
+  "Akranes": [
+   "This location is currently open"
+  ],
+  "Hof": [
+   "Sorry, this location is currently closed"
+  ],
+  "Höfn": [
+   "This location is currently open"
+  ],
+  "Reykjavik": [
+   "This location is currently open"
+  ],
+  "Selfoss": [
+   "Sorry, this location is currently closed"
+  ],
+  "Vik": [
+   "Sorry, this location is currently closed"
+  ]
+ },
+ "화 10:00 (Selfoss 휴무)": {
+  "Akranes": [
+   "Sorry, this location is currently closed"
+  ],
+  "Hof": [
+   "Sorry, this location is currently closed"
+  ],
+  "Höfn": [
+   "Sorry, this location is currently closed"
+  ],
+  "Reykjavik": [
+   "Sorry, this location is currently closed"
+  ],
+  "Selfoss": [
+   "Sorry, this location is currently closed"
+  ],
+  "Vik": [
+   "Sorry, this location is currently closed"
+  ]
+ }
+}

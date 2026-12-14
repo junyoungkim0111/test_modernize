@@ -1,0 +1,11 @@
+{
+ "button_label": "Mobile menu",
+ "button_toggle": "collapse",
+ "button_target": "#main-navigation",
+ "nav_id": "main-navigation",
+ "nav_collapses": true,
+ "scripts": [
+  "/static/js/jquery-1.12.4.min.js",
+  "/static/js/bootstrap.min.js"
+ ]
+}

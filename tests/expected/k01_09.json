@@ -1,0 +1,62 @@
+{
+ "/no-such-page/": {
+  "status": 404,
+  "lines": [
+   "Page not found",
+   "Sorry, this page could not be found."
+  ],
+  "menu": [
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About"
+  ]
+ },
+ "/breads/no-such-bread/": {
+  "status": 404,
+  "lines": [
+   "Page not found",
+   "Sorry, this page could not be found."
+  ],
+  "menu": [
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About"
+  ]
+ },
+ "/blog/2019/": {
+  "status": 404,
+  "lines": [
+   "Page not found",
+   "Sorry, this page could not be found."
+  ],
+  "menu": [
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About"
+  ]
+ },
+ "/locations/akranes/extra/": {
+  "status": 404,
+  "lines": [
+   "Page not found",
+   "Sorry, this page could not be found."
+  ],
+  "menu": [
+   "Breads",
+   "Locations",
+   "Blog",
+   "Gallery",
+   "Contact Us",
+   "About"
+  ]
+ }
+}

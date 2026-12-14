@@ -1,0 +1,17 @@
+{
+ "form_action": "/search",
+ "form_method": "get",
+ "field_name": "q",
+ "redirects": [
+  [
+   "/search/?q=bagel",
+   301
+  ]
+ ],
+ "status": 200,
+ "result_lines": [
+  "Search results",
+  "You searched for “bagel”",
+  "Bread Bagel"
+ ]
+}

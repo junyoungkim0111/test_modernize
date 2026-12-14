@@ -1,0 +1,14 @@
+{
+ "q 없음": [
+  "Search results",
+  "You didn’t search for anything!"
+ ],
+ "q 빈칸": [
+  "Search results",
+  "You didn’t search for anything!"
+ ],
+ "맞는 것 없음": [
+  "Search results",
+  "No results found"
+ ]
+}

@@ -1,0 +1,49 @@
+[
+ {
+  "text": "Breads",
+  "href": "/breads/",
+  "current": false,
+  "has_submenu": true,
+  "submenu": [
+   [
+    "Menu Child 01",
+    "/breads/menu-child-01/"
+   ]
+  ]
+ },
+ {
+  "text": "Locations",
+  "href": "/locations/",
+  "current": false,
+  "has_submenu": false,
+  "submenu": []
+ },
+ {
+  "text": "Blog",
+  "href": "/blog/",
+  "current": false,
+  "has_submenu": false,
+  "submenu": []
+ },
+ {
+  "text": "Gallery",
+  "href": "/gallery/",
+  "current": false,
+  "has_submenu": false,
+  "submenu": []
+ },
+ {
+  "text": "Contact Us",
+  "href": "/contact-us/",
+  "current": false,
+  "has_submenu": false,
+  "submenu": []
+ },
+ {
+  "text": "About",
+  "href": "/about/",
+  "current": false,
+  "has_submenu": false,
+  "submenu": []
+ }
+]

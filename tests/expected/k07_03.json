@@ -1,0 +1,42 @@
+{
+ "subject": {
+  "status": 200,
+  "alerts": [
+   "This field is required."
+  ],
+  "thank_you": false,
+  "form_shown": true
+ },
+ "your_name": {
+  "status": 200,
+  "alerts": [],
+  "thank_you": false,
+  "form_shown": true
+ },
+ "your_email": {
+  "status": 200,
+  "alerts": [],
+  "thank_you": false,
+  "form_shown": true
+ },
+ "purpose": {
+  "status": 200,
+  "alerts": [],
+  "thank_you": false,
+  "form_shown": true
+ },
+ "body": {
+  "status": 200,
+  "alerts": [],
+  "thank_you": false,
+  "form_shown": true
+ },
+ "(전부 비움)": {
+  "status": 200,
+  "alerts": [
+   "This field is required."
+  ],
+  "thank_you": false,
+  "form_shown": true
+ }
+}
